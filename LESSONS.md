@@ -45,3 +45,6 @@ diff restatement. See `git log` for that.
   book/queue identity changes) rather than once per *track change* — keeps
   a stable permutation for the whole listening session instead of a fresh
   one every step.
+
+## 2026-12-06 — container hardening
+- Added `no-new-privileges` + `cap_drop: ALL` (already `USER node`, uid 1000 = owner of the bind mounts, so nothing else was needed). Study is public by design (no auth), so the container sandbox is the main defense.

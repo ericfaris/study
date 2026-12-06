@@ -5,6 +5,12 @@ services:
     build: .
     image: ericfaris/study:latest
     restart: unless-stopped
+    # Hardening: already non-root (USER node = uid 1000, owner of the bind mounts);
+    # also block privilege escalation and drop every Linux capability.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       # The Cloudflare Tunnel (study.mooseflip.com -> 8250) is the only public entry.
       - "127.0.0.1:8250:8250"
